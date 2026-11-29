@@ -1,5 +1,5 @@
 from importlib.metadata import entry_points
-
+from graph_api.graph import Graph
 
 class  PluginService:
 
@@ -15,3 +15,20 @@ class  PluginService:
             found_plugins.append(plugin)
 
         self.plugins[group] = found_plugins
+
+    def get_plugin(self,group:str,identifier:str):
+        for plugin in self.plugins.get(group,[]):
+            if plugin.identifier() == identifier:
+                return plugin
+        raise LookupError(f"Plugin '{identifier}' not found")
+
+    def load_graph(self,source_id:str,**kwargs)->Graph:
+        source = self.get_plugin(
+            "graph_modular_engine.data_sources",source_id
+        )
+        return source.load(**kwargs)
+    def render_graph(self,visualizer_id:str,graph:Graph)->str:
+        visualizer = self.get_plugin(
+            "graph_modular_engine.visualizers",visualizer_id
+        )
+        return visualizer.render(graph)
