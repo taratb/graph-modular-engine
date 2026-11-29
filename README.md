@@ -12,14 +12,14 @@ Modular graph visualization platform with plugin architecture and Django web int
 - Python 3.10 or newer (tested with Python 3.15.0)
 - Git
 
-## API setup
+## Setup
 
 Run these commands from the repository root in PowerShell:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -e ./api
+python -m pip install -e ./api -e ./platform -e ./test_plugins/stub_source -e ./test_plugins/stub_visualizer
 ```
 
 ## Running tests
@@ -28,4 +28,5 @@ From the repository root, with the virtual environment activated:
 
 ```powershell
 python -m unittest discover -s api/tests -v
+python -m unittest discover -s platform/tests -v
 ```
